@@ -52,11 +52,11 @@
 公开仓最近活跃（每 6 小时自动刷新）
 
 <!--START_SECTION:repos-->
-- [CC-Skills](https://github.com/x-dc-coder/CC-Skills) — 面向工程实践的个人技能与自动化工作流仓库，沉淀可复用模板、脚本与规范。 · Python · 2026-09-15
-- [dsh-cognitive-feedback](https://github.com/x-dc-coder/dsh-cognitive-feedback) — AI认知反馈闭环插件 · TypeScript · 2026-09-11
+- [CC-Skills](https://github.com/x-dc-coder/CC-Skills)— 面向工程实践的个人技能与自动化工作流仓库，沉淀可复用模板、脚本与规范。 · Python · 2026-09-15
+- [dsh-cognitive-feedback](https://github.com/x-dc-coder/dsh-cognitive-feedback)— AI认知反馈闭环插件 · TypeScript · 2026-09-11
 - [lab-monitor](https://github.com/x-dc-coder/lab-monitor) · TypeScript · 2026-09-09
-- [multimer](https://github.com/x-dc-coder/multimer) · Python · 2024-11-06
-- [ObsidianNote](https://github.com/x-dc-coder/ObsidianNote) — 关于我在学习编程时的系统笔记 · 2024-06-26
+- [StoriesSystem](https://github.com/x-dc-coder/StoriesSystem)— 故事管理系统 · Java · 2024-05-28
+- [GetClassSchedule-PythonScript](https://github.com/x-dc-coder/GetClassSchedule-PythonScript)— 你的课程表小助手 · Python · 2024-04-24
 <!--END_SECTION:repos-->
 
 ## Contact
