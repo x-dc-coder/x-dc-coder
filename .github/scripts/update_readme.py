@@ -1,17 +1,13 @@
 #!/usr/bin/env python3
-"""Refresh the dynamic "最近更新" section of the profile README.
-
-Reads the user's public repos via gh api, renders the top 5 by recent
-activity, and swaps them into the section between the START/END markers.
-"""
+"""Refresh the dynamic recently-updated section of the profile README."""
 import json
-import os
 import re
 import subprocess
-from datetime import datetime, timezone
+from datetime import datetime
 
 README = "README.md"
 START, END = "<!--START_SECTION:repos-->", "<!--END_SECTION:repos-->"
+SKIP = {"x-dc-coder"}
 
 
 def gh_api(*args):
@@ -21,24 +17,27 @@ def gh_api(*args):
 def main() -> None:
     data = json.loads(
         gh_api(
-            "users/x-dc-coder/repos?per_page=100&sort=updated&direction=desc",
-            "--jq", "[.[] | {name, description, language, html_url, updated_at}]",
+            "users/x-dc-coder/repos?per_page=100&sort=pushed&direction=desc",
+            "--jq",
+            "[.[] | select(.fork == false and .archived == false) | {name, description, language, html_url, pushed_at}]",
         )
     )
-    # Only public repos are returned without repo scope; skip helper repos.
-    repos = [r for r in data if not r["name"].endswith(".github")][:5]
+    repos = [r for r in data if r["name"] not in SKIP][:5]
 
     lines = []
     for r in repos:
         desc = (r["description"] or "").strip()
         lang = r["language"] or ""
         when = datetime.fromisoformat(
-            r["updated_at"].replace("Z", "+00:00")
+            r["pushed_at"].replace("Z", "+00:00")
         ).strftime("%Y-%m-%d")
+        bits = [f"[{r['name']}]({r['html_url']})"]
         if desc:
-            lines.append(f"- [{r['name']}]({r['html_url']}) — {desc} · {lang} · {when}")
-        else:
-            lines.append(f"- [{r['name']}]({r['html_url']}) · {lang} · {when}")
+            bits.append(f"— {desc}")
+        extras = [x for x in (lang, when) if x]
+        if extras:
+            bits.append(" · " + " · ".join(extras))
+        lines.append("- " + "".join(bits))
 
     section = "\n".join(lines)
 
