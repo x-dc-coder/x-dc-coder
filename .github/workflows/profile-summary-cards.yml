@@ -1,0 +1,40 @@
+name: GitHub Profile Summary Cards
+
+on:
+  schedule:
+    # 每天 UTC 00:00（北京时间 08:00）自动刷新
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    name: generate-cards
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Generate light theme cards (default)
+        uses: vn7n24fzkq/github-profile-summary-cards@release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          USERNAME: ${{ github.repository_owner }}
+          TIME_ZONE: Asia/Shanghai
+          THEME: default
+          EXCLUDE_REPOS: docxjs,Lumina,ds-harness-remote,dsh-hub-workshop,github-release-monitor,StoriesSystem
+          AUTO_PUSH: false
+
+      - name: Generate dark theme cards (github_dark) and push
+        uses: vn7n24fzkq/github-profile-summary-cards@release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          USERNAME: ${{ github.repository_owner }}
+          TIME_ZONE: Asia/Shanghai
+          THEME: github_dark
+          EXCLUDE_REPOS: docxjs,Lumina,ds-harness-remote,dsh-hub-workshop,github-release-monitor,StoriesSystem
+          AUTO_PUSH: true
